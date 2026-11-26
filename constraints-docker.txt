@@ -1,0 +1,19 @@
+# Phiên bản đã dùng để phát triển và kiểm thử. Ghim để dữ liệu ChromaDB và mô hình ý định (joblib) tương thích trong Docker.
+chromadb==1.5.9
+google-genai==3.3.0
+scikit-learn==1.8.0
+joblib==1.5.3
+numpy==2.2.6
+pandas==2.3.3
+sentence-transformers==6.3.0
+fastapi==0.115.6
+starlette==0.41.3
+uvicorn==0.34.0
+pydantic==2.14.3
+pymupdf==2.1
+python-multipart==0.0.20
+python-dotenv==1.1.0
+beautifulsoup4==4.14.3
+openpyxl==3.1.5
+xlrd==2.0.2
+requests==2.34.2

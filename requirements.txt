@@ -1,0 +1,15 @@
+requests
+beautifulsoup4
+pymupdf
+pandas
+xlrd
+openpyxl
+sentence-transformers
+chromadb
+google-genai
+python-dotenv
+fastapi
+uvicorn[standard]
+python-multipart
+scikit-learn
+joblib

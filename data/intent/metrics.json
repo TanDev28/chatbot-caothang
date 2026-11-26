@@ -1,0 +1,259 @@
+{
+  "huan_luyen_luc": "2026-11-19 09:19",
+  "thuat_toan": "TF-IDF (ký tự 2-5 + từ 1-2) + Logistic Regression",
+  "so_mau_huan_luyen": 399,
+  "so_mau_kiem_tra": 136,
+  "cac_nhan": [
+    "chao_hoi",
+    "chuong_trinh",
+    "giang_vien",
+    "ke_hoach",
+    "ky_hieu",
+    "lich_hoc",
+    "lich_thi",
+    "ngoai_pham_vi",
+    "phong",
+    "so_tay"
+  ],
+  "do_chinh_xac_kiem_tra": 0.9632352941176471,
+  "f1_macro_kiem_tra": 0.9630926283698369,
+  "do_chinh_xac_cheo_5_lan": 0.9072681704260651,
+  "theo_nhan": {
+    "chao_hoi": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947,
+      "so_mau": 10
+    },
+    "chuong_trinh": {
+      "precision": 1.0,
+      "recall": 0.929,
+      "f1": 0.963,
+      "so_mau": 14
+    },
+    "giang_vien": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "so_mau": 14
+    },
+    "ke_hoach": {
+      "precision": 1.0,
+      "recall": 0.929,
+      "f1": 0.963,
+      "so_mau": 14
+    },
+    "ky_hieu": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "so_mau": 14
+    },
+    "lich_hoc": {
+      "precision": 0.824,
+      "recall": 1.0,
+      "f1": 0.903,
+      "so_mau": 14
+    },
+    "lich_thi": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "so_mau": 14
+    },
+    "ngoai_pham_vi": {
+      "precision": 0.923,
+      "recall": 0.857,
+      "f1": 0.889,
+      "so_mau": 14
+    },
+    "phong": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "so_mau": 14
+    },
+    "so_tay": {
+      "precision": 0.933,
+      "recall": 1.0,
+      "f1": 0.966,
+      "so_mau": 14
+    }
+  },
+  "ma_tran_nham_lan": [
+    [
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      13,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      13,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      12,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14
+    ]
+  ],
+  "theo_nguong_tin_cay": {
+    "0.4": {
+      "ty_le_nhan_duoc": 0.9705882352941176,
+      "do_chinh_xac": 0.9772727272727273
+    },
+    "0.5": {
+      "ty_le_nhan_duoc": 0.9411764705882353,
+      "do_chinh_xac": 0.984375
+    },
+    "0.6": {
+      "ty_le_nhan_duoc": 0.8823529411764706,
+      "do_chinh_xac": 0.9916666666666667
+    },
+    "0.7": {
+      "ty_le_nhan_duoc": 0.8308823529411765,
+      "do_chinh_xac": 0.9911504424778761
+    },
+    "0.8": {
+      "ty_le_nhan_duoc": 0.75,
+      "do_chinh_xac": 1.0
+    }
+  },
+  "cau_doan_sai": [
+    {
+      "cau": "kỳ 4 cntt học gì",
+      "that": "chuong_trinh",
+      "doan": "lich_hoc",
+      "xac_suat": 0.44
+    },
+    {
+      "cau": "lớp mình có đợt tự học nào không",
+      "that": "ke_hoach",
+      "doan": "lich_hoc",
+      "xac_suat": 0.29
+    },
+    {
+      "cau": "hướng dẫn mình cách dùng với",
+      "that": "chao_hoi",
+      "doan": "ngoai_pham_vi",
+      "xac_suat": 0.31
+    },
+    {
+      "cau": "thời tiết ngày mai ở sài gòn",
+      "that": "ngoai_pham_vi",
+      "doan": "lich_hoc",
+      "xac_suat": 0.72
+    },
+    {
+      "cau": "làm sao để giảm cân nhanh",
+      "that": "ngoai_pham_vi",
+      "doan": "so_tay",
+      "xac_suat": 0.53
+    }
+  ]
+}

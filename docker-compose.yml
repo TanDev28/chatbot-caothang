@@ -1,0 +1,19 @@
+# Chạy:  docker compose up --build        (lần đầu 10-20 phút vì phải tải thư viện và mô hình)
+# Dừng:  docker compose down              (dữ liệu vẫn giữ trong volume)
+services:
+  chatbot:
+    build: .
+    image: chatbot-caothang:1.0
+    container_name: chatbot-caothang
+    ports:
+      - "8000:8000"                  # mở http://localhost:8000
+    env_file:
+      - .env                         # GEMINI_API_KEY và ADMIN_PASSWORD (tạo từ .env.example)
+    volumes:
+      - chatbot_data:/app/data       # chroma, lich.db, app.db (lịch sử, tài khoản), mô hình ý định: lần đầu được chép từ ảnh
+      - chatbot_src:/app/src         # các tệp lịch dùng cho trang admin "Nạp lại dữ liệu lịch"
+    restart: unless-stopped
+
+volumes:
+  chatbot_data:
+  chatbot_src:

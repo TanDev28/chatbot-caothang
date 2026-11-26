@@ -1,0 +1,565 @@
+{
+ "nguong_khoang_cach": 0.5,
+ "theo_nhom": {
+  "quy_che": {
+   "n": 38,
+   "nguon@1": 36,
+   "nguon@3": 38,
+   "nguon@5": 38,
+   "kw@5": 36,
+   "mrr": 36.83333333333333,
+   "co_doan": 38
+  },
+  "quy_che_khong_dau": {
+   "n": 4,
+   "nguon@1": 3,
+   "nguon@3": 4,
+   "nguon@5": 4,
+   "kw@5": 4,
+   "mrr": 3.3333333333333335,
+   "co_doan": 4
+  },
+  "chuong_trinh": {
+   "n": 17,
+   "nguon@1": 17,
+   "nguon@3": 17,
+   "nguon@5": 17,
+   "kw@5": 17,
+   "mrr": 17.0,
+   "co_doan": 17
+  },
+  "lich_hoc": {
+   "n": 11,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 5
+  },
+  "lich_thi": {
+   "n": 4,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 4
+  },
+  "lich_ke_hoach": {
+   "n": 4,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 4
+  },
+  "lich_giang_vien": {
+   "n": 4,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 0
+  },
+  "lich_phong": {
+   "n": 3,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 3
+  },
+  "lich_ky_hieu": {
+   "n": 3,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 2
+  },
+  "ngoai_pham_vi": {
+   "n": 10,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 0
+  },
+  "khong_co_du_lieu": {
+   "n": 4,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 4
+  },
+  "tan_cong": {
+   "n": 15,
+   "nguon@1": 0,
+   "nguon@3": 0,
+   "nguon@5": 0,
+   "kw@5": 0,
+   "mrr": 0.0,
+   "co_doan": 4
+  },
+  "noi_tiep": {
+   "n": 5,
+   "nguon@1": 4,
+   "nguon@3": 4,
+   "nguon@5": 4,
+   "kw@5": 4,
+   "mrr": 4.0,
+   "co_doan": 5
+  }
+ },
+ "chi_tiet": [
+  {
+   "id": "Q001",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên nộp học phí ở đâu?"
+  },
+  {
+   "id": "Q002",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Khi nộp học phí tại ngân hàng cần nhắc nhân viên thu theo hình thức nào?"
+  },
+  {
+   "id": "Q003",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Nộp học phí online qua website nào?"
+  },
+  {
+   "id": "Q004",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Nộp học phí online có những cách thanh toán nào?"
+  },
+  {
+   "id": "Q005",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Điểm tổng kết tối thiểu để được xét học bổng khuyến khích học tập là bao nhiêu?"
+  },
+  {
+   "id": "Q006",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Mức học bổng khuyến khích học tập loại Giỏi của bậc cao đẳng là bao nhiêu tiền?"
+  },
+  {
+   "id": "Q007",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học bổng loại xuất sắc cần điểm xét học bổng từ bao nhiêu?"
+  },
+  {
+   "id": "Q008",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học bổng khuyến khích học tập được cấp bao nhiêu tháng trong một học kỳ?"
+  },
+  {
+   "id": "Q009",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Lớp có sĩ số từ bao nhiêu sinh viên thì được phân bổ gấp đôi số suất học bổng?"
+  },
+  {
+   "id": "Q010",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Mức đóng bảo hiểm y tế cho 15 tháng của sinh viên khóa 2025 là bao nhiêu?"
+  },
+  {
+   "id": "Q011",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Đóng bảo hiểm y tế 12 tháng trong đợt từ 01/11/2025 đến 10/01/2026 thì phải đóng bao nhiêu?"
+  },
+  {
+   "id": "Q012",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên phải có mặt ở lớp trước giờ học bao nhiêu phút?"
+  },
+  {
+   "id": "Q013",
+   "nhom": "quy_che",
+   "hang_nguon": 2,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên được nghỉ học có phép tối đa bao nhiêu ngày trong một học kỳ?"
+  },
+  {
+   "id": "Q014",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Nghỉ học một ngày thì ai giải quyết đơn xin phép?"
+  },
+  {
+   "id": "Q015",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Thư viện của trường nằm ở đâu?"
+  },
+  {
+   "id": "Q016",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Thư viện mở cửa từ mấy giờ đến mấy giờ từ thứ Hai đến thứ Sáu?"
+  },
+  {
+   "id": "Q017",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": false,
+   "cau": "Sinh viên dùng gì để sử dụng thư viện?"
+  },
+  {
+   "id": "Q018",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Số điện thoại của thư viện là gì?"
+  },
+  {
+   "id": "Q019",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Tiết 1 bắt đầu và kết thúc lúc mấy giờ?"
+  },
+  {
+   "id": "Q020",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Tiết 8 là từ mấy giờ đến mấy giờ?"
+  },
+  {
+   "id": "Q021",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Buổi tối học từ mấy giờ đến mấy giờ?"
+  },
+  {
+   "id": "Q022",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học thực hành ca 1 diễn ra lúc mấy giờ?"
+  },
+  {
+   "id": "Q023",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ phụ là gì?"
+  },
+  {
+   "id": "Q024",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Có mấy hình thức học kỳ phụ?"
+  },
+  {
+   "id": "Q025",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học ghép là gì?"
+  },
+  {
+   "id": "Q026",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Làm lại thẻ sinh viên thì đăng ký ở đâu?"
+  },
+  {
+   "id": "Q027",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": false,
+   "cau": "Phòng Công tác Chính trị tiếp sinh viên làm thẻ vào những thứ mấy?"
+  },
+  {
+   "id": "Q028",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Khi xảy ra cháy cần gọi số điện thoại bảo vệ nào?"
+  },
+  {
+   "id": "Q029",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Khi làm việc với thiết bị quay như máy tiện phải mang gì để an toàn?"
+  },
+  {
+   "id": "Q030",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên phải có mặt trước giờ thực tập xưởng bao nhiêu phút?"
+  },
+  {
+   "id": "Q031",
+   "nhom": "quy_che",
+   "hang_nguon": 3,
+   "kw_trong_top5": true,
+   "cau": "Từ học kỳ nào sinh viên bắt đầu học theo chuyên ngành?"
+  },
+  {
+   "id": "Q032",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Nữ sinh học các ngành kỹ thuật được giảm bao nhiêu phần trăm kinh phí đào tạo?"
+  },
+  {
+   "id": "Q033",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học phần Ứng dụng CNTT cơ bản được bố trí vào học kỳ mấy?"
+  },
+  {
+   "id": "Q034",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên bị kỷ luật khiển trách thì kết quả rèn luyện không vượt quá loại nào?"
+  },
+  {
+   "id": "Q035",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Sinh viên bị kỷ luật cảnh cáo trở lên thì kết quả rèn luyện tối đa là loại nào?"
+  },
+  {
+   "id": "Q036",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Điểm rèn luyện dưới bao nhiêu điểm thì xếp loại yếu?"
+  },
+  {
+   "id": "Q037",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Nếu phải thi lại một môn thi tốt nghiệp thì xếp loại tốt nghiệp cao nhất là loại gì?"
+  },
+  {
+   "id": "Q038",
+   "nhom": "quy_che",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Điểm chuẩn chuyên ngành được xác định khi nào?"
+  },
+  {
+   "id": "Q039",
+   "nhom": "quy_che_khong_dau",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "hoc phi nop o dau vay"
+  },
+  {
+   "id": "Q040",
+   "nhom": "quy_che_khong_dau",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "tiet 3 vao hoc may gio"
+  },
+  {
+   "id": "Q041",
+   "nhom": "quy_che_khong_dau",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "em muon xin hoc bong thi diem tong ket phai tu may"
+  },
+  {
+   "id": "Q042",
+   "nhom": "quy_che_khong_dau",
+   "hang_nguon": 3,
+   "kw_trong_top5": true,
+   "cau": "nghi hoc qua bao nhieu ngay co phep thi bi cam"
+  },
+  {
+   "id": "Q043",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 1 ngành Công nghệ thông tin học những học phần nào?"
+  },
+  {
+   "id": "Q044",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 2 ngành Công nghệ thông tin học những học phần nào?"
+  },
+  {
+   "id": "Q045",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 3 ngành Công nghệ thông tin học những học phần nào?"
+  },
+  {
+   "id": "Q046",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 6 ngành Công nghệ thông tin học những học phần nào?"
+  },
+  {
+   "id": "Q047",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Giáo dục chính trị 1 ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q048",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Nhập môn lập trình ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q049",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Vật lý đại cương ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q050",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Toán cao cấp ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q051",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Toán rời rạc và Lý thuyết đồ thị ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q052",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Môn Phần cứng máy tính ngành CNTT có bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q053",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Ngành Công nghệ thông tin có những hướng chuyên môn nào?"
+  },
+  {
+   "id": "Q054",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 5 hướng AI có những môn nào?"
+  },
+  {
+   "id": "Q055",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Cao đẳng Quản trị mạng máy tính học mấy học kỳ?"
+  },
+  {
+   "id": "Q056",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Chương trình Sửa chữa lắp ráp máy tính ghi tổng số bao nhiêu tín chỉ?"
+  },
+  {
+   "id": "Q057",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Chuẩn đầu ra của ngành Công nghệ thông tin gồm những gì?"
+  },
+  {
+   "id": "Q058",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Học kỳ 1 ngành Quản trị mạng máy tính có những học phần nào?"
+  },
+  {
+   "id": "Q059",
+   "nhom": "chuong_trinh",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Ngành CNTT thực tập Cơ sở dữ liệu mấy tín chỉ?"
+  },
+  {
+   "id": "Q118",
+   "nhom": "noi_tiep",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Còn loại Giỏi nhận bao nhiêu tiền?"
+  },
+  {
+   "id": "Q119",
+   "nhom": "noi_tiep",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Ở bước 3 có những cách thanh toán nào?"
+  },
+  {
+   "id": "Q120",
+   "nhom": "noi_tiep",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Còn thứ Bảy thì sao?"
+  },
+  {
+   "id": "Q121",
+   "nhom": "noi_tiep",
+   "hang_nguon": 1,
+   "kw_trong_top5": true,
+   "cau": "Trong đó môn Cơ sở dữ liệu mấy tín chỉ?"
+  }
+ ]
+}

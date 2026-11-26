@@ -1,0 +1,87 @@
+%% Dán đoạn này vào Draw.io: Arrange > Insert > Advanced > Mermaid  (để có ERD chỉnh sửa được)
+erDiagram
+    LOP ||--o{ SINH_VIEN : "gồm"
+    LOP ||--o{ BUOI_HOC : "có"
+    LOP ||--o{ XEP_PHONG : "được xếp"
+    LOP ||--o{ LICH_THI : "thi"
+    LOP ||--o{ DOT_DAO_TAO : "theo kế hoạch"
+    KY_HIEU ||--o{ DOT_DAO_TAO : "mô tả"
+    USER ||--o{ KB_DOCUMENT : "tải lên"
+    KB_DOCUMENT ||--o{ DOC_CHUNK : "được cắt thành"
+    CONVERSATION ||--o{ MESSAGE : "gồm"
+    CHAT_LOG ||--o| MESSAGE : "tạo ra"
+    CHAT_LOG ||--o| FEEDBACK : "nhận"
+
+    LOP { string ma_lop PK
+          string khoa_hoc
+          string he_dao_tao }
+    SINH_VIEN { string mssv PK
+                string ho_ten
+                string ma_lop FK }
+    BUOI_HOC { int id PK
+               string ma_lop FK
+               string gvcn
+               string mon
+               string gv
+               int hoc_ky
+               int thu
+               string buoi
+               int tiet_bd
+               int tiet_kt }
+    XEP_PHONG { string ma_lop PK
+                int tuan PK
+                string buoi PK
+                string ma_phong }
+    LICH_THI { int id PK
+               string ma_lop FK
+               string hoc_phan
+               string thoi_gian
+               date ngay_thi
+               string phong }
+    KY_HIEU { string ky_hieu PK
+              string y_nghia
+              string bo_mon }
+    DOT_DAO_TAO { int id PK
+                  string ma_lop FK
+                  string ky_hieu FK
+                  date tu_ngay
+                  date den_ngay }
+    USER { int id PK
+           string username
+           string password_hash
+           string role
+           int is_active
+           string last_login }
+    KB_DOCUMENT { int id PK
+                  string title
+                  string filename
+                  int uploaded_by FK
+                  string uploaded_at
+                  int n_pages
+                  int n_chunks }
+    DOC_CHUNK { string id PK
+                string doc_title FK
+                string heading
+                string url
+                string text
+                vector embedding }
+    CONVERSATION { string id PK
+                   string client_id
+                   string title
+                   string lop
+                   string summary
+                   int summary_upto }
+    MESSAGE { int id PK
+              string conversation_id FK
+              int log_id FK
+              string role
+              string content }
+    CHAT_LOG { int id PK
+               string cau_hoi
+               string tra_loi
+               string cong_cu
+               float ttft
+               string model }
+    FEEDBACK { int id PK
+               int log_id FK
+               int rating }

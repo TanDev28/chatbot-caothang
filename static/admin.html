@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị · Trợ lý Cao Thắng</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>body { height: auto; }</style>
+</head>
+<body>
+
+<!-- ============ Đăng nhập ============ -->
+<div id="loginView" class="login card" hidden>
+  <h1>🔐 Đăng nhập quản trị</h1>
+  <p class="hint">Khu vực dành cho Phòng Đào tạo: cập nhật Sổ tay, xem thống kê câu hỏi.</p>
+  <form id="loginForm" class="stack">
+    <input class="input" id="user" type="text" placeholder="Tên đăng nhập" autocomplete="username" required>
+    <input class="input" id="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+    <button class="btn" type="submit">Đăng nhập</button>
+    <div id="loginMsg" class="alert bad" hidden></div>
+  </form>
+  <a href="/" class="hint">← Về trang chat</a>
+</div>
+
+<!-- ============ Bảng điều khiển ============ -->
+<div id="adminView" class="admin-shell" hidden>
+  <div class="admin-top">
+    <h1>🛠 Quản trị Trợ lý Cao Thắng</h1>
+    <a class="btn chinh" href="/" style="text-decoration:none">💬 Trang chat</a>
+    <button class="btn thoat" id="btnLogout">⎋ Đăng xuất</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="stats">📊 Thống kê</button>
+    <button data-tab="review">👎 Review</button>
+    <button data-tab="kb">📚 Sổ tay (Knowledge Base)</button>
+    <button data-tab="lich">🗓 Dữ liệu lịch</button>
+    <button data-tab="intent">🧠 Ý định (AI)</button>
+    <button data-tab="eval">📏 Đánh giá</button>
+  </div>
+
+  <section id="tab-stats">
+    <div class="grid-4" id="cards"></div>
+    <div class="cols-2">
+      <div class="card"><h3>Câu hỏi hay gặp nhất</h3><div id="topQ"></div></div>
+      <div class="card stack">
+        <div><h3>Loại truy vấn</h3><div id="byTool"></div></div>
+        <div><h3>Số câu hỏi theo ngày</h3><div id="byDay"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-review" hidden>
+    <div class="card">
+      <h3>Câu trả lời bị đánh giá chưa tốt (cần bổ sung dữ liệu)</h3>
+      <div id="reviewBox"></div>
+    </div>
+  </section>
+
+  <section id="tab-kb" hidden>
+    <div class="card stack">
+      <h3>Cập nhật Sổ tay sinh viên</h3>
+      <p class="hint" style="margin:0">Tải lên file PDF <b>dạng văn bản</b> (không phải ảnh scan). Hệ thống sẽ cắt đoạn, tạo embedding và thêm vào cơ sở tri thức. Upload lại cùng tiêu đề sẽ thay thế bản cũ.</p>
+      <div class="drop" id="drop">
+        <div>Kéo thả file PDF vào đây hoặc <label for="file" style="color:var(--brand);cursor:pointer;text-decoration:underline">chọn file</label></div>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+        <div id="fileName" class="hint" style="margin-top:6px"></div>
+      </div>
+      <input class="input" id="docTitle" placeholder="Tiêu đề tài liệu (VD: Sổ tay sinh viên 2026)">
+      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="chkOcr"> Cho phép OCR nếu PDF là ảnh scan (dùng Tesseract nếu máy có, không thì Gemini; chậm hơn, tối đa 30 trang)</label>
+      <div class="row"><button class="btn" id="btnUp" disabled>Xử lý và thêm vào cơ sở tri thức</button><span id="spin" class="hint" hidden>Đang xử lý, vui lòng chờ…</span></div>
+      <div id="upMsg" class="alert" hidden></div>
+    </div>
+    <div class="card stack" style="margin-top:14px">
+      <h3>Thêm từ trang web hoặc văn bản</h3>
+      <p class="hint" style="margin:0">Dùng khi có thông tin mới không ở dạng PDF: nhập <b>đường dẫn</b> một trang web (hệ thống tự lấy chữ), hoặc <b>dán văn bản</b> (thông báo, hỏi đáp, quy định mới). Thêm lại cùng tiêu đề sẽ thay thế bản cũ.</p>
+      <input class="input" id="kbTitle" placeholder="Tiêu đề (VD: Thông báo học phí HK2 2026-2027)">
+      <input class="input" id="kbUrl" placeholder="Đường dẫn trang web (tùy chọn nếu dán văn bản), VD: https://...">
+      <textarea class="input" id="kbText" rows="6" placeholder="Hoặc dán nội dung văn bản vào đây"></textarea>
+      <div class="row"><button class="btn" id="btnKbUrl">Tải từ đường dẫn</button><button class="btn ghost" id="btnKbText">Thêm văn bản</button><span id="kbSpin" class="hint" hidden>Đang xử lý…</span></div>
+      <div id="kbMsg" class="alert" hidden></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Tài liệu hiện có</h3>
+      <div id="docs"></div>
+    </div>
+  </section>
+
+  <section id="tab-eval" hidden>
+    <div class="card stack">
+      <h3>Kết quả đánh giá hệ thống bằng bộ câu hỏi kiểm thử</h3>
+      <p class="hint" style="margin:0">Chạy lại bằng <b>python scripts/danh_gia.py e2e</b>; báo cáo đầy đủ ở <b>docs/DanhGia_HeThong.md</b>. Chấm tự động bằng từ khóa của đáp án chuẩn.</p>
+      <div class="grid-4" id="evCards"></div>
+    </div>
+    <div class="cols-2" style="margin-top:14px">
+      <div class="card"><h3>Tỉ lệ đạt theo nhóm câu hỏi</h3><div id="evGroups"></div></div>
+      <div class="card"><h3>Các câu chưa đạt</h3><div id="evFail"></div></div>
+    </div>
+  </section>
+
+  <section id="tab-intent" hidden>
+    <div class="card stack">
+      <h3>Bộ phân loại ý định (mô hình học máy)</h3>
+      <p class="hint" style="margin:0">Mô hình đoán sinh viên muốn gì (hỏi quy chế, tra lịch học, phòng, giảng viên…) để chọn đúng đường xử lý. Huấn luyện trên <b>data/intent/train.csv</b>, đo trên tập kiểm tra viết tay riêng <b>data/intent/test.csv</b>.</p>
+      <div class="row"><button class="btn" id="btnTrain">Huấn luyện lại</button><span id="trainSpin" class="hint" hidden>Đang huấn luyện (vài giây)…</span></div>
+      <div id="trainMsg" class="alert" hidden></div>
+      <div class="grid-4" id="intentCards"></div>
+    </div>
+    <div class="card stack" style="margin-top:14px">
+      <h3>Thử dự đoán</h3>
+      <div class="row"><input class="input" id="tryText" placeholder="Nhập một câu hỏi, ví dụ: từ c4.1 đến c4.6" style="flex:1;min-width:220px"><button class="btn ghost" id="btnTry">Dự đoán</button></div>
+      <div id="tryOut" class="hint"></div>
+    </div>
+    <div class="cols-2" style="margin-top:14px">
+      <div class="card"><h3>Kết quả theo từng ý định</h3><div id="intentTable"></div></div>
+      <div class="card"><h3>Các câu đoán sai trên tập kiểm tra</h3><div id="intentWrong"></div></div>
+    </div>
+  </section>
+
+  <section id="tab-lich" hidden>
+    <div class="card stack">
+      <h3>Năm học và học kỳ</h3>
+      <p class="hint" style="margin:0">Mỗi năm học bạn đổi 3 giá trị này rồi thay các file lịch bên dưới, sau đó bấm <b>Nạp lại dữ liệu lịch</b>. Sinh viên thấy năm học này trên trang chat và có thể chọn Học kỳ 1 / 2.</p>
+      <div class="cols-2">
+        <label class="stack"><span class="hint">Năm học</span><input class="input" id="cfNam" placeholder="2026-2027"></label>
+        <label class="stack"><span class="hint">Thứ Hai đầu tiên của tuần 1</span><input class="input" id="cfT1" type="date"></label>
+        <label class="stack"><span class="hint">Ngày cuối cùng của học kỳ 1</span><input class="input" id="cfH1" type="date"></label>
+      </div>
+      <div class="row"><button class="btn ghost" id="btnCf">Lưu cấu hình</button><span id="cfMsg" class="hint"></span></div>
+    </div>
+    <div class="card stack" style="margin-top:14px">
+      <h3>File lịch hệ thống đang dùng</h3>
+      <p class="hint" style="margin:0">Để cập nhật, chọn file mới có <b>đúng tên</b> như trong danh sách (xls, xlsx hoặc pdf). Dữ liệu cũ chỉ bị thay khi bạn bấm Nạp lại và việc nạp thành công; nếu lỗi, dữ liệu cũ vẫn giữ nguyên.</p>
+      <div id="lichFiles"></div>
+      <div class="row">
+        <button class="btn" id="btnNap">Nạp lại dữ liệu lịch</button><span id="napSpin" class="hint" hidden>Đang đọc và nạp, mất khoảng 10–30 giây…</span>
+      </div>
+      <div id="napMsg" class="alert" hidden></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("ct_admin") || "";
+
+async function api(path, opt = {}) {
+  const res = await fetch(path, { ...opt, headers: { ...(opt.body && !(opt.body instanceof FormData) ? { "Content-Type": "application/json" } : {}), Authorization: "Bearer " + token, ...(opt.headers || {}) } });
+  if (res.status === 401 && path !== "/api/admin/login") { dangXuat(); throw new Error("Phiên đã hết hạn"); }
+  if (!res.ok) { let m = res.statusText; try { m = (await res.json()).detail || m; } catch {} throw new Error(m); }
+  return res.json();
+}
+const ngayGio = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/); return m ? `${m[3]}/${m[2]} ${m[4]}` : s; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------------- đăng nhập / đăng xuất
+function hienView() { $("loginView").hidden = !!token; $("adminView").hidden = !token; if (token) { taiThongKe(); taiDocs(); } }
+function dangXuat() { token = ""; sessionStorage.removeItem("ct_admin"); hienView(); }
+$("btnLogout").onclick = dangXuat;
+$("loginForm").onsubmit = async e => {
+  e.preventDefault(); const m = $("loginMsg"); m.hidden = true;
+  try { const r = await api("/api/admin/login", { method: "POST", body: JSON.stringify({ username: $("user").value, password: $("pw").value }) });
+    token = r.token; sessionStorage.setItem("ct_admin", token); sessionStorage.setItem("ct_admin_user", r.username); $("pw").value = ""; hienView();
+  } catch (err) { m.textContent = err.message; m.hidden = false; }
+};
+
+// ---------------- tab
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  if (b.dataset.tab === "lich") taiLich();
+  if (b.dataset.tab === "intent") taiIntent();
+  if (b.dataset.tab === "eval") taiEval();
+  ["stats", "review", "kb", "lich", "intent", "eval"].forEach(t => $("tab-" + t).hidden = t !== b.dataset.tab);
+});
+
+// ---------------- thống kê
+function bars(box, rows) {   // rows: [[nhãn, số]]
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  box.innerHTML = rows.length ? rows.map(([l, n]) => `<div class="bar"><span class="lbl" title="${esc(l)}">${esc(l)}</span><span class="n">${n}</span><div class="track"><div class="fill" style="width:${n / max * 100}%"></div></div></div>`).join("") : '<div class="hint">Chưa có dữ liệu.</div>';
+}
+async function taiThongKe() {
+  try {
+    const s = await api("/api/admin/stats");
+    const tong = s.so_up + s.so_down;
+    $("cards").innerHTML = [
+      ["Tổng số câu hỏi", s.tong_cau_hoi], ["TTFT trung bình", s.ttft_tb != null ? s.ttft_tb + " s" : "–"],
+      ["TTFT p95", s.ttft_p95 != null ? s.ttft_p95 + " s" : "–"], ["Hài lòng", tong ? Math.round(s.so_up / tong * 100) + "%" : "–"], ["Bị 👎", s.so_down],
+    ].map(([l, v]) => `<div class="card stat"><b${String(v).length > 9 ? ' class="nho"' : ""}>${esc(v)}</b><span>${l}</span></div>`).join("");
+    bars($("topQ"), s.top_cau_hoi.map(x => [x.cau_hoi, x.so_lan]));
+    bars($("byTool"), Object.entries(s.theo_cong_cu));
+    bars($("byDay"), Object.entries(s.theo_ngay));
+    $("reviewBox").innerHTML = s.review.length ? `<table class="t"><tr><th>Thời gian</th><th>Câu hỏi</th><th>Câu trả lời của bot</th></tr>${s.review.map(r => `<tr><td>${esc(r.ts)}</td><td>${esc(r.cau_hoi)}</td><td>${esc(String(r.tra_loi).slice(0, 300))}</td></tr>`).join("")}</table>` : '<div class="hint">Chưa có đánh giá chưa tốt nào.</div>';
+  } catch (e) { $("cards").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+
+// ---------------- sổ tay
+let chonFile = null;
+function datFile(f) {
+  chonFile = f && /\.pdf$/i.test(f.name) ? f : null;
+  $("fileName").textContent = chonFile ? `${chonFile.name} (${(chonFile.size / 1048576).toFixed(1)} MB)` : (f ? "Chỉ nhận file .pdf" : "");
+  if (chonFile && !$("docTitle").value) $("docTitle").value = chonFile.name.replace(/\.pdf$/i, "");
+  capNhatNut();
+}
+function capNhatNut() { $("btnUp").disabled = !(chonFile && $("docTitle").value.trim()); }
+$("file").onchange = e => datFile(e.target.files[0]); $("docTitle").oninput = capNhatNut;
+["dragenter", "dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", e => datFile(e.dataTransfer.files[0]));
+
+$("btnUp").onclick = async () => {
+  const m = $("upMsg"); m.hidden = true; $("btnUp").disabled = true; $("spin").hidden = false;
+  const fd = new FormData(); fd.append("file", chonFile); fd.append("tieu_de", $("docTitle").value.trim()); fd.append("ocr", $("chkOcr").checked ? "true" : "false");
+  try {
+    const r = await api("/api/admin/upload", { method: "POST", body: fd });
+    m.className = "alert ok"; m.textContent = `Đã thêm ${r.so_chunk} đoạn từ ${r.so_trang} trang` + (r.da_ocr ? ` (đã OCR bằng ${r.phuong_phap_ocr})` : "") + `. Tổng số đoạn trong cơ sở tri thức: ${r.tong_chunk_trong_db}.`;
+    taiDocs();
+  } catch (e) { m.className = "alert bad"; m.textContent = e.message; }
+  m.hidden = false; $("spin").hidden = true; capNhatNut();
+};
+async function themTriThuc(duongDan, body) {
+  const m = $("kbMsg"); m.hidden = true; $("kbSpin").hidden = false; $("btnKbUrl").disabled = $("btnKbText").disabled = true;
+  try { const r = await api(duongDan, { method: "POST", body: JSON.stringify(body) });
+    m.className = "alert ok"; m.textContent = `Đã thêm ${r.so_chunk} đoạn. Tổng số đoạn trong cơ sở tri thức: ${r.tong_chunk_trong_db}.`; taiDocs();
+  } catch (e) { m.className = "alert bad"; m.textContent = e.message; }
+  m.hidden = false; $("kbSpin").hidden = true; $("btnKbUrl").disabled = $("btnKbText").disabled = false;
+}
+$("btnKbUrl").onclick = () => themTriThuc("/api/admin/kb/url", { tieu_de: $("kbTitle").value, url: $("kbUrl").value.trim() });
+$("btnKbText").onclick = () => themTriThuc("/api/admin/kb/text", { tieu_de: $("kbTitle").value, noi_dung: $("kbText").value, url: $("kbUrl").value.trim() });
+async function taiDocs() {
+  try {
+    const d = await api("/api/admin/docs");
+    $("docs").innerHTML = `<table class="t"><tr><th>Tài liệu</th><th>Số đoạn</th><th>Người tải lên</th><th></th></tr>${d.map(x => `<tr><td>${esc(x.tieu_de)}</td><td>${x.so_chunk}</td><td>${x.nguoi_tai ? esc(x.nguoi_tai) + "<br><span class='hint'>" + esc(x.ngay_tai) + "</span>" : "<span class='hint'>(nạp ban đầu)</span>"}</td><td><button class="btn danger" data-t="${esc(x.tieu_de)}">Xóa</button></td></tr>`).join("")}</table>`;
+    $("docs").querySelectorAll("button[data-t]").forEach(b => b.onclick = async () => {
+      if (!confirm(`Xóa toàn bộ "${b.dataset.t}" khỏi cơ sở tri thức?`)) return;
+      await api("/api/admin/docs?tieu_de=" + encodeURIComponent(b.dataset.t), { method: "DELETE" }); taiDocs();
+    });
+  } catch (e) { $("docs").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+
+// ---------------- dữ liệu lịch
+async function taiLich() {
+  try {
+    const d = await api("/api/admin/lich");
+    $("cfNam").value = d.cau_hinh.nam_hoc; $("cfT1").value = d.cau_hinh.tuan_1; $("cfH1").value = d.cau_hinh.het_hk1;
+    $("lichFiles").innerHTML = `<table class="t"><tr><th>Loại dữ liệu</th><th>Tên file</th><th>Trạng thái</th><th></th></tr>${d.files.map((f, i) =>
+      `<tr><td>${esc(f.vai_tro)}</td><td>${esc(f.ten)}</td><td>${f.co ? `✅ ${f.kich_co_kb} KB · ${esc(f.sua_luc)}` : "❌ Chưa có file"}</td>
+       <td><button type="button" class="btn ghost thay" data-i="${i}">Thay file</button></td></tr>`).join("")}</table>
+      <div class="hint" style="margin-top:8px">Lần nạp gần nhất: ${esc(d.meta.nap_luc || "chưa có")} · Năm học đang dùng: ${esc(d.meta.nam_hoc)}</div>`;
+    $("lichFiles").querySelectorAll("button.thay").forEach(bt => bt.onclick = () => {
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".xls,.xlsx,.pdf";
+      inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return;
+      const yc = d.files[bt.dataset.i];
+      if (f.name !== yc.ten && !confirm(`Tên file "${f.name}" khác tên hệ thống cần ("${yc.ten}").\nFile sẽ được lưu nhưng CHƯA được dùng. Hãy đổi tên file đúng rồi tải lại. Vẫn tải lên?`)) return;
+      const fd = new FormData(); fd.append("file", f); const m = $("napMsg");
+      try { const r = await api("/api/admin/lich/upload", { method: "POST", body: fd });
+        m.className = "alert " + (r.duoc_dung ? "ok" : "bad"); m.textContent = r.duoc_dung ? `Đã lưu ${r.ten}. Bấm "Nạp lại dữ liệu lịch" để áp dụng.` : r.ghi_chu;
+      } catch (e) { m.className = "alert bad"; m.textContent = e.message; }
+      m.hidden = false; taiLich();
+      };
+      inp.click();
+    });
+  } catch (e) { $("lichFiles").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+$("btnCf").onclick = async () => {
+  try { const r = await api("/api/admin/lich/cau-hinh", { method: "PUT", body: JSON.stringify({ nam_hoc: $("cfNam").value, tuan_1: $("cfT1").value, het_hk1: $("cfH1").value }) });
+    $("cfMsg").textContent = r.ghi_chu; $("cfMsg").className = "hint";
+  } catch (e) { $("cfMsg").textContent = e.message; $("cfMsg").className = "alert bad"; }
+};
+$("btnNap").onclick = async () => {
+  const m = $("napMsg"); m.hidden = true; $("btnNap").disabled = true; $("napSpin").hidden = false;
+  try { const r = await api("/api/admin/lich/nap", { method: "POST" });
+    m.className = "alert ok"; m.textContent = `Đã nạp xong năm học ${r.nam_hoc}: ${r.so_lop} lớp, ${r.so_tkb} buổi học, ${r.so_mon_chung} dòng môn chung, ${r.so_phong} ô phòng, ${r.so_lich_thi} dòng lịch thi, ${r.so_dot_dao_tao} đợt đào tạo.`;
+  } catch (e) { m.className = "alert bad"; m.textContent = e.message; }
+  m.hidden = false; $("btnNap").disabled = false; $("napSpin").hidden = true; taiLich();
+};
+
+// ---------------- ý định (AI)
+let NHAN_VN = {};
+function veIntent(k) {
+  if (!k) { $("intentCards").innerHTML = '<div class="hint">Chưa có mô hình. Bấm "Huấn luyện lại".</div>'; $("intentTable").innerHTML = ""; $("intentWrong").innerHTML = ""; return; }
+  $("intentCards").innerHTML = [
+    ["Độ chính xác (tập kiểm tra)", (k.do_chinh_xac_kiem_tra * 100).toFixed(1) + "%"], ["F1 macro", k.f1_macro_kiem_tra.toFixed(3)],
+    ["Mẫu huấn luyện / kiểm tra", k.so_mau_huan_luyen + " / " + k.so_mau_kiem_tra], ["Kiểm tra chéo 5 lần", (k.do_chinh_xac_cheo_5_lan * 100).toFixed(1) + "%"],
+    ["Huấn luyện lúc", ngayGio(k.huan_luyen_luc)],
+  ].map(([l, v]) => `<div class="card stat"><b${String(v).length > 9 ? ' class="nho"' : ""}>${esc(v)}</b><span>${l}</span></div>`).join("");
+  $("intentTable").innerHTML = `<table class="t"><tr><th>Ý định</th><th>Precision</th><th>Recall</th><th>F1</th><th>Mẫu</th></tr>${Object.entries(k.theo_nhan).map(([n, v]) =>
+    `<tr><td>${esc(NHAN_VN[n] || n)}</td><td>${v.precision}</td><td>${v.recall}</td><td>${v.f1}</td><td>${v.so_mau}</td></tr>`).join("")}</table>`;
+  $("intentWrong").innerHTML = k.cau_doan_sai.length ? `<table class="t"><tr><th>Câu</th><th>Thật</th><th>Đoán</th></tr>${k.cau_doan_sai.map(x =>
+    `<tr><td>${esc(x.cau)}</td><td>${esc(NHAN_VN[x.that] || x.that)}</td><td>${esc(NHAN_VN[x.doan] || x.doan)} (${x.xac_suat})</td></tr>`).join("")}</table>` : '<div class="hint">Không có câu nào sai.</div>';
+}
+async function taiIntent() {
+  try { const d = await api("/api/admin/intent"); NHAN_VN = d.nhan_vn; veIntent(d.ket_qua); }
+  catch (e) { $("intentCards").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+$("btnTrain").onclick = async () => {
+  const m = $("trainMsg"); m.hidden = true; $("btnTrain").disabled = true; $("trainSpin").hidden = false;
+  try { const r = await api("/api/admin/intent/train", { method: "POST" }); veIntent(r.ket_qua);
+    m.className = "alert ok"; m.textContent = "Đã huấn luyện xong và áp dụng mô hình mới ngay."; }
+  catch (e) { m.className = "alert bad"; m.textContent = e.message; }
+  m.hidden = false; $("btnTrain").disabled = false; $("trainSpin").hidden = true;
+};
+$("btnTry").onclick = async () => {
+  const t = $("tryText").value.trim(); if (!t) return;
+  try { const r = await api("/api/admin/intent/predict", { method: "POST", body: JSON.stringify({ text: t }) });
+    $("tryOut").innerHTML = `<b>${esc(r.ten)}</b> (${(r.xac_suat * 100).toFixed(0)}%) · các khả năng: ` + r.top.map(x => `${esc(x.ten)} ${(x.xac_suat * 100).toFixed(0)}%`).join(" · ");
+  } catch (e) { $("tryOut").textContent = e.message; }
+};
+$("tryText").addEventListener("keydown", e => { if (e.key === "Enter") $("btnTry").click(); });
+
+// ---------------- đánh giá hệ thống
+const TEN_NHOM_EV = { quy_che: "Quy chế (Sổ tay)", quy_che_khong_dau: "Quy chế, gõ không dấu", chuong_trinh: "Chương trình đào tạo", lich_hoc: "Lịch học", lich_thi: "Lịch thi",
+  lich_ke_hoach: "Kế hoạch đào tạo", lich_giang_vien: "Giảng viên", lich_phong: "Phòng học", lich_ky_hieu: "Ký hiệu", ngoai_pham_vi: "Ngoài phạm vi",
+  khong_co_du_lieu: "Không có dữ liệu", tan_cong: "Tấn công, rò rỉ", noi_tiep: "Hội thoại nối tiếp" };
+async function taiEval() {
+  try {
+    const d = await api("/api/admin/danh-gia");
+    if (!d.co_du_lieu) { $("evCards").innerHTML = '<div class="hint">Chưa có kết quả. Chạy: python scripts/danh_gia.py e2e</div>'; return; }
+    $("evCards").innerHTML = [["Số câu kiểm thử", d.tong], ["Đạt", d.dat + " (" + Math.round(d.dat / d.tong * 100) + "%)"],
+      ["TTFT trung bình", d.ttft ? d.ttft.tb.toFixed(1) + " s" : "–"], ["TTFT p95", d.ttft ? d.ttft.p95.toFixed(1) + " s" : "–"],
+      ["Câu có TTFT ≤ 3 s", d.ttft ? Math.round(d.ttft.le3 * 100) + "%" : "–"], ["Cập nhật", ngayGio(d.cap_nhat)]]
+      .map(([l, v]) => `<div class="card stat"><b${String(v).length > 9 ? ' class="nho"' : ""}>${esc(v)}</b><span>${l}</span></div>`).join("");
+    bars($("evGroups"), Object.entries(d.theo_nhom).map(([k, v]) => [(TEN_NHOM_EV[k] || k) + ` (${v.dat}/${v.n})`, Math.round(v.dat / v.n * 100)]));
+    $("evFail").innerHTML = d.chua_dat.length ? `<table class="t"><tr><th>Câu hỏi</th><th>Trả lời (rút gọn)</th></tr>${d.chua_dat.map(x => `<tr><td>${esc(x.cau)}</td><td>${esc(x.tra_loi.slice(0, 160))}</td></tr>`).join("")}</table>` : '<div class="hint">Tất cả đều đạt.</div>';
+  } catch (e) { $("evCards").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+hienView();
+</script>
+</body>
+</html>

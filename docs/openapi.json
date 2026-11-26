@@ -1,0 +1,1292 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Chatbot hỗ trợ sinh viên Cao Thắng",
+    "description": "\nAPI back-end của **Chatbot hỗ trợ sinh viên Trường CĐ Kỹ thuật Cao Thắng** (RAG trên Sổ tay và chương trình đào tạo, kết hợp truy vấn SQL lịch học, lịch thi, phòng học).\n\n**Cách thử API sinh viên:** nhập `X-Client-ID` là một mã bất kỳ gồm 16 đến 64 ký tự thuộc `0-9`, `a-f`, `-` (ví dụ `123e4567-e89b-12d3-a456-426614174000`).\n\n**Cách thử API quản trị:** gọi `POST /api/admin/login`, sao chép `token`, bấm nút **Authorize** rồi dán token (không cần gõ chữ Bearer).\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/lop": {
+      "get": {
+        "tags": [
+          "Thông tin"
+        ],
+        "summary": "Danh sách lớp",
+        "description": "Danh sách tên lớp có trong dữ liệu lịch.",
+        "operationId": "api_lop_api_lop_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/info": {
+      "get": {
+        "tags": [
+          "Thông tin"
+        ],
+        "summary": "Thông tin dữ liệu lịch",
+        "description": "Năm học, học kỳ hiện tại, thời điểm nạp dữ liệu gần nhất.",
+        "operationId": "api_info_api_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversations": {
+      "get": {
+        "tags": [
+          "Hội thoại"
+        ],
+        "summary": "Danh sách cuộc trò chuyện",
+        "description": "Các cuộc trò chuyện của mã ẩn danh đang gọi.",
+        "operationId": "api_ds_hoi_thoai_api_conversations_get",
+        "parameters": [
+          {
+            "name": "x-client-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc",
+              "examples": [
+                "123e4567-e89b-12d3-a456-426614174000"
+              ],
+              "title": "X-Client-Id"
+            },
+            "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversations/{conv_id}": {
+      "get": {
+        "tags": [
+          "Hội thoại"
+        ],
+        "summary": "Chi tiết một cuộc trò chuyện",
+        "description": "Thông tin và toàn bộ tin nhắn (kèm nguồn, đánh giá).",
+        "operationId": "api_chi_tiet_api_conversations__conv_id__get",
+        "parameters": [
+          {
+            "name": "conv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conv Id"
+            }
+          },
+          {
+            "name": "x-client-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc",
+              "examples": [
+                "123e4567-e89b-12d3-a456-426614174000"
+              ],
+              "title": "X-Client-Id"
+            },
+            "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Hội thoại"
+        ],
+        "summary": "Xóa cuộc trò chuyện",
+        "description": "Chỉ xóa được cuộc trò chuyện của chính mình.",
+        "operationId": "api_xoa_api_conversations__conv_id__delete",
+        "parameters": [
+          {
+            "name": "conv_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conv Id"
+            }
+          },
+          {
+            "name": "x-client-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc",
+              "examples": [
+                "123e4567-e89b-12d3-a456-426614174000"
+              ],
+              "title": "X-Client-Id"
+            },
+            "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "Hỏi đáp"
+        ],
+        "summary": "Gửi câu hỏi (streaming SSE)",
+        "description": "Trả về `text/event-stream`. Mỗi dòng `data:` là một JSON: `meta` (mã hội thoại), nhiều `text` (từng đoạn câu trả lời), cuối cùng `done` (nguồn trích dẫn, `log_id`, `ttft`). Giới hạn 500 ký tự mỗi câu và 12 câu mỗi phút.",
+        "operationId": "api_chat_api_chat_post",
+        "parameters": [
+          {
+            "name": "x-client-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc",
+              "examples": [
+                "123e4567-e89b-12d3-a456-426614174000"
+              ],
+              "title": "X-Client-Id"
+            },
+            "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "429": {
+            "description": "Gửi quá nhanh (giới hạn tần suất)"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "tags": [
+          "Hỏi đáp"
+        ],
+        "summary": "Đánh giá câu trả lời",
+        "description": "`rating` là 1 (hữu ích) hoặc -1 (chưa đúng). Mỗi câu trả lời một đánh giá; `ok=false` nghĩa là đã đánh giá rồi.",
+        "operationId": "api_feedback_api_feedback_post",
+        "parameters": [
+          {
+            "name": "x-client-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc",
+              "examples": [
+                "123e4567-e89b-12d3-a456-426614174000"
+              ],
+              "title": "X-Client-Id"
+            },
+            "description": "Mã ẩn danh của trình duyệt (UUID), bắt buộc"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "429": {
+            "description": "Gửi quá nhanh (giới hạn tần suất)"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/login": {
+      "post": {
+        "tags": [
+          "Quản trị - Xác thực"
+        ],
+        "summary": "Đăng nhập quản trị",
+        "description": "Trả về token dùng cho các API quản trị, hiệu lực 8 giờ. Giới hạn 5 lần mỗi 5 phút.",
+        "operationId": "admin_login_api_admin_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "429": {
+            "description": "Gửi quá nhanh (giới hạn tần suất)"
+          },
+          "503": {
+            "description": "Chưa có tài khoản quản trị"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/stats": {
+      "get": {
+        "tags": [
+          "Quản trị - Thống kê và đánh giá"
+        ],
+        "summary": "Thống kê sử dụng",
+        "description": "Số câu hỏi, TTFT, tỉ lệ hài lòng, câu hay gặp, danh sách Review.",
+        "operationId": "admin_stats_api_admin_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/docs": {
+      "get": {
+        "tags": [
+          "Quản trị - Cơ sở tri thức"
+        ],
+        "summary": "Danh sách tài liệu",
+        "description": "Tài liệu trong cơ sở tri thức, số đoạn, người tải lên.",
+        "operationId": "admin_docs_api_admin_docs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Quản trị - Cơ sở tri thức"
+        ],
+        "summary": "Xóa tài liệu",
+        "description": "Xóa toàn bộ đoạn của tài liệu theo tiêu đề.",
+        "operationId": "admin_xoa_doc_api_admin_docs_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tieu_de",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tieu De"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/upload": {
+      "post": {
+        "tags": [
+          "Quản trị - Cơ sở tri thức"
+        ],
+        "summary": "Tải lên PDF",
+        "description": "PDF tối đa 20 MB. PDF dạng ảnh quét cần bật `ocr` (tối đa 30 trang).",
+        "operationId": "admin_upload_pdf_api_admin_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_admin_upload_pdf_api_admin_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "413": {
+            "description": "Dữ liệu vượt quá giới hạn"
+          },
+          "422": {
+            "description": "Không xử lý được dữ liệu"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/lich": {
+      "get": {
+        "tags": [
+          "Quản trị - Dữ liệu lịch"
+        ],
+        "summary": "Cấu hình và tệp lịch",
+        "description": "Cấu hình năm học, thông tin lần nạp, trạng thái các tệp lịch.",
+        "operationId": "admin_lich_api_admin_lich_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/lich/cau-hinh": {
+      "put": {
+        "tags": [
+          "Quản trị - Dữ liệu lịch"
+        ],
+        "summary": "Lưu cấu hình năm học",
+        "description": "`tuan_1` phải là thứ Hai; `het_hk1` sau `tuan_1`.",
+        "operationId": "admin_cau_hinh_api_admin_lich_cau_hinh_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CauHinhReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/lich/upload": {
+      "post": {
+        "tags": [
+          "Quản trị - Dữ liệu lịch"
+        ],
+        "summary": "Thay tệp lịch",
+        "description": "Tệp xls, xlsx hoặc pdf, tối đa 30 MB.",
+        "operationId": "admin_lich_upload_api_admin_lich_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_admin_lich_upload_api_admin_lich_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "413": {
+            "description": "Dữ liệu vượt quá giới hạn"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/lich/nap": {
+      "post": {
+        "tags": [
+          "Quản trị - Dữ liệu lịch"
+        ],
+        "summary": "Nạp lại dữ liệu lịch",
+        "description": "Nạp vào cơ sở dữ liệu tạm, chỉ thay bản cũ khi thành công.",
+        "operationId": "admin_nap_lich_api_admin_lich_nap_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "409": {
+            "description": "Đang có tiến trình khác chạy"
+          },
+          "422": {
+            "description": "Không xử lý được dữ liệu"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/intent": {
+      "get": {
+        "tags": [
+          "Quản trị - Bộ phân loại ý định"
+        ],
+        "summary": "Kết quả bộ phân loại",
+        "description": "Độ chính xác, F1, các câu đoán sai của lần huấn luyện gần nhất.",
+        "operationId": "admin_intent_api_admin_intent_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/intent/train": {
+      "post": {
+        "tags": [
+          "Quản trị - Bộ phân loại ý định"
+        ],
+        "summary": "Huấn luyện lại",
+        "description": "Huấn luyện và áp dụng ngay mô hình mới.",
+        "operationId": "admin_intent_train_api_admin_intent_train_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "409": {
+            "description": "Đang có tiến trình khác chạy"
+          },
+          "422": {
+            "description": "Không xử lý được dữ liệu"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/intent/predict": {
+      "post": {
+        "tags": [
+          "Quản trị - Bộ phân loại ý định"
+        ],
+        "summary": "Thử dự đoán ý định",
+        "description": "Ý định, xác suất và ba khả năng cao nhất của một câu.",
+        "operationId": "admin_intent_predict_api_admin_intent_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntentReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/kb/text": {
+      "post": {
+        "tags": [
+          "Quản trị - Cơ sở tri thức"
+        ],
+        "summary": "Thêm tri thức từ văn bản",
+        "description": "Dán nội dung văn bản (tối đa 200.000 ký tự).",
+        "operationId": "admin_kb_text_api_admin_kb_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KbTextReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "413": {
+            "description": "Dữ liệu vượt quá giới hạn"
+          },
+          "422": {
+            "description": "Không xử lý được dữ liệu"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/kb/url": {
+      "post": {
+        "tags": [
+          "Quản trị - Cơ sở tri thức"
+        ],
+        "summary": "Thêm tri thức từ trang web",
+        "description": "Địa chỉ http/https công cộng, trang tối đa 3 MB.",
+        "operationId": "admin_kb_url_api_admin_kb_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KbUrlReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ"
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          },
+          "422": {
+            "description": "Không xử lý được dữ liệu"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/danh-gia": {
+      "get": {
+        "tags": [
+          "Quản trị - Thống kê và đánh giá"
+        ],
+        "summary": "Kết quả bộ kiểm thử",
+        "description": "Tổng hợp kết quả đánh giá đầu-cuối đã chạy.",
+        "operationId": "admin_danh_gia_api_admin_danh_gia_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Chưa đăng nhập, token sai hoặc hết hạn"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_admin_lich_upload_api_admin_lich_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_admin_lich_upload_api_admin_lich_upload_post"
+      },
+      "Body_admin_upload_pdf_api_admin_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          },
+          "tieu_de": {
+            "type": "string",
+            "title": "Tieu De"
+          },
+          "ocr": {
+            "type": "boolean",
+            "title": "Ocr",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "tieu_de"
+        ],
+        "title": "Body_admin_upload_pdf_api_admin_upload_post"
+      },
+      "CauHinhReq": {
+        "properties": {
+          "nam_hoc": {
+            "type": "string",
+            "title": "Nam Hoc",
+            "examples": [
+              "2026-2027"
+            ]
+          },
+          "tuan_1": {
+            "type": "string",
+            "title": "Tuan 1",
+            "description": "Thứ Hai đầu tiên của tuần 1",
+            "examples": [
+              "2026-08-24"
+            ]
+          },
+          "het_hk1": {
+            "type": "string",
+            "title": "Het Hk1",
+            "description": "Ngày cuối học kỳ 1",
+            "examples": [
+              "2027-01-17"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "nam_hoc",
+          "tuan_1",
+          "het_hk1"
+        ],
+        "title": "CauHinhReq"
+      },
+      "ChatReq": {
+        "properties": {
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Câu hỏi, tối đa 500 ký tự",
+            "examples": [
+              "Lịch học hôm nay của CĐ CNTT 24AI"
+            ]
+          },
+          "lop": {
+            "type": "string",
+            "title": "Lop",
+            "description": "Lớp đã chọn (có thể bỏ trống)",
+            "default": "",
+            "examples": [
+              "CĐ CNTT 24AI"
+            ]
+          },
+          "hk": {
+            "type": "integer",
+            "title": "Hk",
+            "description": "0 = tự động theo ngày; 1 hoặc 2 = chọn học kỳ",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ChatReq"
+      },
+      "FeedbackReq": {
+        "properties": {
+          "log_id": {
+            "type": "integer",
+            "title": "Log Id",
+            "description": "Mã câu trả lời, nhận ở sự kiện done của /api/chat",
+            "examples": [
+              1
+            ]
+          },
+          "rating": {
+            "type": "integer",
+            "title": "Rating",
+            "description": "1 hoặc -1",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_id",
+          "rating"
+        ],
+        "title": "FeedbackReq"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntentReq": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "IntentReq"
+      },
+      "KbTextReq": {
+        "properties": {
+          "tieu_de": {
+            "type": "string",
+            "title": "Tieu De"
+          },
+          "noi_dung": {
+            "type": "string",
+            "title": "Noi Dung"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "tieu_de",
+          "noi_dung"
+        ],
+        "title": "KbTextReq"
+      },
+      "KbUrlReq": {
+        "properties": {
+          "tieu_de": {
+            "type": "string",
+            "title": "Tieu De"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tieu_de",
+          "url"
+        ],
+        "title": "KbUrlReq"
+      },
+      "LoginReq": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "default": "admin",
+            "examples": [
+              "admin"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "examples": [
+              "mat-khau-cua-ban"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "password"
+        ],
+        "title": "LoginReq"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "Token nhận được từ POST /api/admin/login",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Thông tin",
+      "description": "Thông tin dữ liệu lịch dùng cho giao diện"
+    },
+    {
+      "name": "Hỏi đáp",
+      "description": "Gửi câu hỏi (trả lời dạng streaming) và đánh giá câu trả lời"
+    },
+    {
+      "name": "Hội thoại",
+      "description": "Lịch sử trò chuyện ẩn danh theo X-Client-ID"
+    },
+    {
+      "name": "Quản trị - Xác thực",
+      "description": "Đăng nhập quản trị"
+    },
+    {
+      "name": "Quản trị - Thống kê và đánh giá",
+      "description": "Số liệu sử dụng, câu bị đánh giá chưa tốt, kết quả bộ kiểm thử"
+    },
+    {
+      "name": "Quản trị - Cơ sở tri thức",
+      "description": "Tài liệu dùng cho RAG: PDF, trang web, văn bản"
+    },
+    {
+      "name": "Quản trị - Dữ liệu lịch",
+      "description": "Cấu hình năm học, thay tệp lịch, nạp lại cơ sở dữ liệu"
+    },
+    {
+      "name": "Quản trị - Bộ phân loại ý định",
+      "description": "Huấn luyện và thử mô hình học máy"
+    }
+  ]
+}

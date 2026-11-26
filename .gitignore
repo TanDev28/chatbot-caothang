@@ -1,0 +1,29 @@
+# Bí mật: không bao giờ đưa lên GitHub
+.env
+.env.*
+!.env.example
+
+# Môi trường và tệp tạm
+.venv/
+__pycache__/
+*.pyc
+
+# Dữ liệu cá nhân phát sinh khi chạy
+data/app.db
+data/uploads/
+data/lich.moi
+data/nhat_ky_cau_hoi.csv
+
+# Tệp cá nhân, báo cáo, tài liệu chuẩn bị bảo vệ
+New folder/
+toolquetpdf/
+dinhuong.txt
+*.docx
+*.zip
+docs/00_BoHoSo_DuaChoWeb.md
+docs/CapNhat_Chuong1_2.md
+docs/Chuong3_4_5_KhungBaoCao.md
+docs/SoLieu_BieuDo.md
+docs/Slide_ThuyetTrinh.md
+docs/CamNang_BaoVe.md
+docs/PhanBien_Sau.md

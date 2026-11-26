@@ -1,0 +1,22 @@
+# Không bao giờ đưa bí mật hoặc dữ liệu cá nhân vào ảnh Docker
+.env
+.env.*
+!.env.example
+data/app.db
+data/nhat_ky_cau_hoi.csv
+data/uploads/
+
+# Môi trường và rác
+.venv/
+__pycache__/
+*.pyc
+.git/
+
+# Tệp cá nhân / báo cáo / tài liệu không cần khi chạy
+toolquetpdf/
+New folder/
+docs/
+*.docx
+dinhuong.txt
+Nhom_*
+data/lich.moi
