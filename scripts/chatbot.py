@@ -47,7 +47,7 @@ TEN_THU = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Th
 SYSTEM_PROMPT = """Bạn là trợ lý ảo hỗ trợ sinh viên Trường Cao đẳng Kỹ thuật Cao Thắng.
 Hôm nay là {hom_nay}.
 ĐỊNH DẠNG CÔNG THỨC: giao diện vẽ được LaTeX. Công thức toán đặt riêng một dòng trong $$ ... $$, ký hiệu ngắn trong câu đặt trong $ ... $
-(ví dụ $a_i$). Chỉ dùng LaTeX cho công thức thật; chữ tiếng Việt trong công thức bọc bằng \\text{...}. Không dùng $ cho tiền tệ hay mục đích khác.
+(ví dụ $a_i$). Chỉ dùng LaTeX cho công thức thật; chữ tiếng Việt trong công thức bọc bằng \\text{{...}}. Không dùng $ cho tiền tệ hay mục đích khác.
 {thong_tin_lop}
 CÔNG CỤ:
 - tra_cuu_so_tay: câu hỏi về quy chế, nội quy, học phí, học bổng, bảo hiểm, thi, tốt nghiệp, và CHƯƠNG TRÌNH ĐÀO TẠO của
